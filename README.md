@@ -1,0 +1,43 @@
+# Ascend
+
+[Open the public dashboard](https://ascend-hunter-hq.leafyferret128.chatgpt.site) · [Download the single-file app](https://github.com/crosbyjchambers-lgtm/ascend/releases/latest/download/Ascend.html)
+
+![Ascend dashboard showing the four training sections, daily quests and attributes](screenshot.png)
+
+## Get started
+
+Open the website or download **Ascend.html** and open it in a modern desktop browser. Keep the file at the same path if you use the download. Each browser, device and address has its own data. If local files do not support storage in your browser, use the hosted version or serve the download from localhost. There is no account or automatic sync.
+
+1. Choose your display name in Settings.
+2. Open Habit Tracker. Change the sample quests using the pencil or add your own. Completing one or more quests each day grows your streak. Open Analytics to see how ranks work.
+3. Start Japanese Training Facility at Zero. Each lesson includes an example, a practice task and a knowledge check. Flashcards use increasing review intervals. Listening requires a Japanese speech voice in your browser, which may use your device’s speech service.
+4. In Mind Lab, open a lesson, check a source or start a hypothesis. Drafts can be exported as Markdown for independent review and publication.
+5. Create a separate passphrase for Private Journal. Save entries before leaving the page or going idle.
+
+## What is included
+
+- Six attributes, editable daily quests, a rotating daily bonus, XP, levels, ranks, a radar chart and a filterable 52-week calendar.
+- 34 Japanese lessons from beginner to advanced topics, 208 kana cards, 145 words and 2,136 Jōyō kanji. The path introduces skills at each level. It is not a comprehensive Japanese course or certification of JLPT proficiency. See Resources for longer readings, native recordings and exam samples.
+- Ten neuroscience, psychology and research methods lessons, source links, bookmarks, research portals and hypothesis worksheets.
+- Encrypted journal, personal goals, a reading list, timer and backup tools. Lessons, decks and art are included offline. External reading links require connectivity.
+
+## Protect your data
+
+The public app has no backend for personal data. Browser local storage holds your progress. Use one tab at a time. **Only the journal is encrypted.** It uses Web Crypto with PBKDF2-SHA256 (600,000 iterations, random salt) and AES-256-GCM with a new IV per save. It locks on leaving the section or after five minutes of inactivity. There is no passphrase recovery. Use a trusted browser and device. Browser storage and encryption do not protect against compromised devices, malicious scripts or an unlocked session.
+
+Use **Settings → Export backup** regularly and before clearing browser data, moving the file or changing devices. This JSON file includes the encrypted journal and the other data in plaintext. Keep it private and out of Git. Restore only your own backups. Restoring replaces existing data. Journal entries stay encrypted until you unlock them with your original passphrase.
+
+## Development
+
+Use Node 22.12+ or 24 and npm.
+
+```sh
+npm ci
+npm test
+npm run dev
+npm run build
+```
+
+The Vite build bundles the app, fonts and artwork into one file at `dist/index.html`. The published snapshot is `docs/index.html`. Refresh that snapshot after building updates. The public website is hosted separately on Sites and does not automatically update on Git push.
+
+See [data credits](NOTICES.md) and [third-party licences](licenses/).
