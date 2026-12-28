@@ -2,7 +2,7 @@
 
 [Open the public dashboard](https://ascend-hunter-hq.leafyferret128.chatgpt.site) · [Download the single-file app](https://github.com/crosbyjchambers-lgtm/ascend/raw/refs/heads/main/Ascend.zip)
 
-![Ascend dashboard showing the four training sections, daily quests and attributes](screenshot.png)
+![Ascend dashboard showing the five training sections, daily quests and attributes](screenshot.png)
 
 ## Get started
 
@@ -13,6 +13,17 @@ Open the website or unzip **Ascend.zip**, find **Ascend.html** and open it in a 
 3. Start Japanese Training Facility at Zero. Each lesson includes an example, a practice task and a knowledge check. Flashcards use increasing review intervals. Listening requires a Japanese speech voice in your browser, which may use your device’s speech service.
 4. In Mind Lab, open a lesson, check a source or start a hypothesis. Drafts can be exported as Markdown for independent review and publication.
 5. Create a separate passphrase for Private Journal. Save entries before leaving the page or going idle.
+6. Open [Computer Training](https://ascend-hunter-hq.leafyferret128.chatgpt.site/#computer). Choose Start learning, or filter the path by track.
+
+## Computer Training
+
+Work through the 18 units in order, with six short lessons per unit. Each first quiz pass adds 30 XP. Each unit ends in a self-assessed project. **Projects → Capstones** offers six longer investigations. Notebook entries and project progress are local, unencrypted and included in Settings backups.
+
+The 216 review cards pair explanations with applied questions. Use the Sources tab for extended study. The course introduces advanced topics and works alongside the linked university courses and books.
+
+- Run Python examples using Skulpt in a disposable browser worker. The lab supports a subset of Python 3 without general imports or interactive input. Copy any code you want to keep into your notes.
+- Explore eight-bit representations and experiment with all inputs to a full adder.
+- Simulate two ideal qubits using real amplitudes, X, Z, H and controlled X. Collect repeated batches of 256 shots.
 
 ## What is included
 

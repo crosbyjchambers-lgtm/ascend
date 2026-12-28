@@ -313,8 +313,9 @@ export function Preferences() {
         </p>
         <p>
           Only journal entries are encrypted. Your name, habits, study data,
-          goals and research notes are readable in browser storage and backup
-          files. Use your own device and restore only files you created.
+          goals, course notebooks and research notes are readable in browser
+          storage and backup files. Use your own device and restore only files
+          you created.
         </p>
         <div className="row wrap">
           <button
@@ -345,6 +346,9 @@ export function Preferences() {
       </section>
       <section className="panel stack">
         <h2>Credits</h2>
+        <External href="https://skulpt.org/">
+          Python practice powered by Skulpt
+        </External>
         <p>
           Kanji readings and meanings adapted from KANJIDIC, © Electronic
           Dictionary Research and Development Group, via David Luz Gouveia’s

@@ -1,0 +1,427 @@
+.layout .rooms {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1vw, 16px);
+}
+.rooms .room {
+  padding: clamp(13px, 1.1vw, 20px);
+}
+.rooms .room h2 {
+  font-size: clamp(17px, 1.35vw, 23px);
+}
+.skin4 {
+  --hue: #61ebd1;
+}
+.skin4 .art {
+  background: url(../computer.webp) 56% center/cover;
+}
+.layout aside button[title="Computer Training"] {
+  font-size: 13px;
+  gap: 10px;
+  padding-inline: 10px;
+}
+.computer {
+  --aqua: #6ce8cc;
+  gap: 20px;
+}
+.trainingHero {
+  border-radius: 17px;
+  padding: clamp(24px, 3.2vw, 50px);
+  min-height: 280px;
+  align-items: flex-start;
+  justify-content: center;
+  background:
+    linear-gradient(
+      90deg,
+      #091317 20%,
+      #081317ec 37%,
+      #07131880 55%,
+      transparent 80%
+    ),
+    url(../computer.webp) right 44%/68% auto no-repeat,
+    #091317;
+  border: 1px solid #214843;
+  gap: 15px;
+}
+.trainingHero > .row {
+  font: 700 12px var(--heading);
+  color: var(--aqua);
+  letter-spacing: 0.15em;
+}
+.trainingHero h1 {
+  max-width: 62%;
+  text-wrap: balance;
+}
+.trainingStats {
+  display: flex;
+  gap: 20px;
+  color: #c2d8d9;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.trainingHero .bar {
+  width: min(350px, 58%);
+  margin: 0 0 5px;
+}
+.computer .bar i {
+  background: linear-gradient(90deg, #299e95, #6ffbce);
+}
+.computer .mint {
+  color: #071e1d;
+  background: var(--aqua);
+  border-color: #93f7dd;
+  font-weight: 650;
+}
+.computer .mint:hover:not(:disabled) {
+  background: #b6ffe8;
+}
+.computer .tabs .active,
+.computer .tabs .active:hover,
+.computer .pill {
+  background: #15312f;
+  color: var(--aqua);
+}
+.computer .tabs {
+  gap: 5px;
+}
+.computer .tabs button {
+  gap: 7px;
+}
+.computer .filters input {
+  width: 200px;
+  margin-left: auto;
+}
+.computer .filters select {
+  max-width: 100%;
+}
+.curriculum {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.unit.panel {
+  padding: 0;
+}
+.unit.expanded {
+  border-color: #2f615a;
+}
+.unithead {
+  padding: 17px 20px;
+  text-align: left;
+  gap: 15px;
+  width: 100%;
+  border-radius: 15px;
+}
+.unithead:hover {
+  background: #ffffff05;
+}
+.unithead h3 {
+  font-size: 18px;
+  margin-top: 3px;
+}
+.unithead > .right {
+  min-width: 54px;
+  text-align: right;
+}
+.unithead small {
+  color: #adafc2;
+}
+.unithead .bar {
+  margin-top: 5px;
+  height: 4px;
+}
+.expanded .unithead > svg {
+  transform: rotate(180deg);
+}
+.unitno {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #193331;
+  color: var(--aqua);
+  font: 600 17px var(--heading);
+}
+.unitlist {
+  border-top: 1px solid var(--line);
+  padding: 18px 22px;
+}
+.unitlist p {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.unitlist button {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: #ededfa;
+}
+.unitlist button span,
+.unitlist button svg {
+  min-width: 38px;
+  color: var(--aqua);
+  font-size: 13px;
+  text-align: center;
+}
+.unitlist button.build {
+  color: #c6a9ff;
+  margin-top: 8px;
+  background: #a47bff0d;
+}
+.unitlist button.build:hover {
+  background: #a47bff21;
+}
+.computer .link,
+.computer summary {
+  color: var(--aqua);
+  cursor: pointer;
+  font-size: 14px;
+}
+.computer summary:hover,
+.computer .link:hover {
+  color: white;
+}
+.computer .reading {
+  max-width: 860px;
+}
+.computer .reading select {
+  width: 100%;
+}
+.computer .reading article {
+  border-left: 3px solid #4dbca8;
+  background: #122328;
+}
+.computer .quiz .btn {
+  text-align: left;
+  justify-content: flex-start;
+}
+.playground textarea,
+.computer pre,
+.gatepath {
+  font:
+    15px/1.6 ui-monospace,
+    monospace;
+  tab-size: 4;
+  background: #080910;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #d3edf5;
+}
+.computer pre,
+.gatepath {
+  margin: 0;
+  padding: 15px;
+  border-radius: 10px;
+  color: var(--aqua);
+}
+.switches,
+.outputs {
+  display: flex;
+  gap: 8px;
+}
+.switches button,
+.outputs div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  background: #1d1e2c;
+  border: 1px solid #313343;
+  padding: 12px 5px;
+  text-align: center;
+  border-radius: 10px;
+  font: 600 22px var(--heading);
+}
+.switches button[aria-pressed="true"] {
+  background: #143934;
+  border-color: #57ddc6;
+  color: var(--aqua);
+}
+.switches small,
+.outputs small {
+  font: 500 13px var(--heading);
+  color: #c9ccdb;
+}
+.gatepath {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.gatepath span {
+  background: #183d38;
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+.probability code,
+.probability strong {
+  min-width: 56px;
+  text-align: right;
+}
+.probability .bar {
+  flex: 1;
+  margin: 0;
+  height: 9px;
+}
+.recall {
+  text-align: center;
+  min-height: 290px;
+  justify-content: space-around;
+}
+.recall .row {
+  justify-content: center;
+}
+@media (min-width: 761px) and (max-width: 1250px) {
+  .layout .room h2 {
+    font-size: 16px;
+  }
+  .layout .rooms .room {
+    padding: 12px 10px;
+  }
+  .layout .room div > span:last-child {
+    font-size: 11px;
+  }
+  .layout .room {
+    height: 173px;
+  }
+  .layout .room .art {
+    background-size: 260% 202%;
+  }
+  .layout .room.skin4 .art {
+    background-size: cover;
+  }
+}
+@media (max-width: 1100px) {
+  .layout .rooms {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .layout .room.skin4 {
+    grid-column: 1/-1;
+    height: 110px;
+    justify-content: center;
+    padding: 20px 24px;
+    gap: 10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .layout .room.skin4 .art {
+    width: 58%;
+    left: auto;
+    background-position: center 48%;
+  }
+  .layout .skin4:after {
+    background: linear-gradient(90deg, #0c191d 42%, transparent 90%);
+  }
+  .layout .skin4 .tile {
+    margin-right: 8px;
+  }
+  .layout .room.skin4 > .row {
+    width: auto;
+  }
+}
+@media (max-width: 760px) {
+  .layout .rooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .layout .room.skin4 {
+    height: 105px;
+    padding: 15px;
+  }
+  .layout .room.skin4 .art {
+    background-position: 56% center;
+  }
+  .trainingHero {
+    background-size:
+      auto,
+      auto 100%;
+    background-position:
+      center,
+      64% center;
+    min-height: 245px;
+    padding: 22px;
+  }
+  .trainingHero h1 {
+    max-width: 88%;
+  }
+  .trainingStats {
+    font-size: 12px;
+    gap: 12px;
+  }
+  .computer .filters h2 {
+    width: 100%;
+  }
+  .computer .filters input,
+  .computer .filters select {
+    margin: 0;
+    width: 100%;
+    font-size: 16px;
+  }
+  .computer .tabs button {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .unithead {
+    gap: 9px;
+    padding: 14px 12px;
+  }
+  .unithead h3 {
+    font-size: 16px;
+  }
+  .unithead > .right {
+    min-width: 32px;
+  }
+  .unitno {
+    font-size: 14px;
+    width: 31px;
+    height: 35px;
+  }
+  .unitlist {
+    padding: 13px 10px;
+  }
+  .computer .switches {
+    gap: 4px;
+  }
+  .switches button {
+    padding: 10px 1px;
+  }
+  .switches small {
+    font-size: 11px;
+  }
+  .computer .outputs h2 {
+    font-size: 18px;
+  }
+  .computer .outputs small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 490px) {
+  .layout .room.skin4 .tile {
+    display: none;
+  }
+  .layout .room.skin4 {
+    gap: 0;
+  }
+  .layout .room.skin4 h2 {
+    max-width: 145px;
+  }
+  .computer .tabs button {
+    gap: 4px;
+  }
+  .computer .tabs button svg {
+    display: none;
+  }
+  .trainingHero {
+    background-position:
+      center,
+      52% center;
+    text-shadow: 0 1px 6px #071216;
+    background-image:
+      linear-gradient(90deg, #051012ea, #0614178c 60%, #06141730),
+      url(../computer.webp);
+  }
+  .trainingHero h1 {
+    max-width: 100%;
+  }
+}

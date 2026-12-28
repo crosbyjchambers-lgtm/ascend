@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/space-grotesk/index.css";
 import {
+  Cpu,
   LayoutDashboard,
   Swords,
   Brain,
@@ -41,6 +42,7 @@ import { Lab } from "./lab";
 import { Journal } from "./journal";
 import { Planner, Preferences, Focus, clock } from "./tools";
 import "./style.css";
+import { Computer } from "./computing/Computer";
 
 function Gate() {
   return (
@@ -69,6 +71,7 @@ const pages = [
   ["Library", LibraryBig],
   ["Focus Timer", Timer],
   ["Settings", Settings],
+  ["Computer Training", Cpu],
 ];
 const routes = [
   "home",
@@ -81,6 +84,7 @@ const routes = [
   "library",
   "focus",
   "settings",
+  "computer",
 ];
 const route = () => Math.max(0, routes.indexOf(location.hash.slice(1)));
 function Logo() {
@@ -135,11 +139,11 @@ function Home() {
         </button>
       </section>
       <div className="rooms">
-        {pages.slice(1, 5).map(([name, I], i) => (
+        {[...pages.slice(1, 5), pages[10]].map(([name, I], i) => (
           <button
             key={name}
             className={"room skin" + i}
-            onClick={() => go(i + 1)}
+            onClick={() => go(i === 4 ? 10 : i + 1)}
           >
             <div className="art" />
             <div className="row">
@@ -156,6 +160,7 @@ function Home() {
                     "Japanese training facility",
                     "Neuroscience & psychology",
                     "Personal reflections",
+                    "Code, hardware & quantum",
                   ][i]
                 }
               </span>
@@ -271,6 +276,9 @@ function App() {
   const left =
     data.habits.length -
     (data.logs[today]?.filter((q) => q.id !== "bonus").length || 0);
+  const computingDue = Object.values(data.computing?.reviews || {}).filter(
+    (c) => c.due <= today,
+  ).length;
   const due = Object.values(data.cards).filter((c) => c.due <= today).length;
   const nav = (n) => {
     const [name, I] = pages[n];
@@ -315,7 +323,7 @@ function App() {
             {nav(0)}
             {nav(5)}
             <label>Training</label>
-            {[1, 2, 3, 4].map(nav)}
+            {[1, 2, 3, 4, 10].map(nav)}
             <label>Tools</label>
             {[6, 7, 8].map(nav)}
           </nav>
@@ -390,7 +398,7 @@ function App() {
                   onClick={() => setModal("Notifications")}
                 >
                   <Bell size={19} />
-                  {(left > 0 || due > 0) && <i />}
+                  {(left > 0 || due > 0 || computingDue > 0) && <i />}
                 </button>
               </div>
             </div>
@@ -409,6 +417,7 @@ function App() {
                 <Planner library />,
                 <Focus />,
                 <Preferences />,
+                <Computer />,
               ][page]
             }
           </div>
@@ -463,6 +472,13 @@ function App() {
                   {due
                     ? due + " Japanese cards due"
                     : "No reviews due. Learn a new card."}
+                  <ChevronRight className="right" />
+                </button>
+                <button className="row result" onClick={() => go(10)}>
+                  <Cpu />
+                  {computingDue
+                    ? computingDue + " computer cards due"
+                    : "Computer Training · Continue learning"}
                   <ChevronRight className="right" />
                 </button>
               </>

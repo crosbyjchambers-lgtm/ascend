@@ -44,3 +44,83 @@ test("Journal storage roundtrip, wrong password rejection, unique IV", async () 
   assert.deepEqual((await unlock("test passphrase", a)).entries, base.entries);
   await assert.rejects(() => unlock("different password", a));
 });
+
+import { readFileSync } from "node:fs";
+import {
+  parseCourse,
+  deck,
+  adder,
+  simulate,
+  sample,
+  bits,
+} from "./src/computing/engine.js";
+const course = parseCourse(
+  readFileSync("src/computing/path.txt", "utf8"),
+  JSON.parse(readFileSync("src/computing/links.json", "utf8")),
+);
+test("Computer course units, assessments, source links and review IDs", () => {
+  assert.equal(course.length, 18);
+  for (const u of course) {
+    assert.equal(u.lessons.length, 6);
+    assert.equal(u.tasks.length, 3);
+    assert.match(u.url, /^https:\/\//);
+    for (const l of u.lessons) {
+      assert.ok(
+        l.name &&
+          l.body &&
+          l.example &&
+          l.question &&
+          l.explain &&
+          l.right &&
+          l.wrong &&
+          l.other,
+      );
+      assert.equal(new Set([l.right, l.wrong, l.other]).size, 3);
+    }
+  }
+  const review = deck(course.flatMap((u) => u.lessons));
+  assert.equal(new Set(review.map((c) => c.id)).size, 216);
+});
+test("Existing progress remains compatible and XP counts each pass once", () => {
+  const d = initial(),
+    today = "2026-12-28";
+  d.lessons[5] = today;
+  d.cards.a = { stage: 2, due: today };
+  assert.equal(stats(d, today).xp, 30);
+  d.computing = {
+    done: { 1.1: today },
+    reviews: { "1.1a": { stage: 1, due: today } },
+  };
+  d.computing.done["1.1"] = today;
+  assert.equal(stats(d, today).xp, 60);
+  assert.equal(d.cards.a.stage, 2);
+});
+test("Adder matches arithmetic and all eight-bit encodings are consistent", () => {
+  for (let i = 0; i < 256; i++) {
+    const b = bits(i);
+    assert.equal(parseInt(b.binary, 2), i);
+    assert.equal(parseInt(b.hex, 16), i);
+    assert.equal(b.signed, i - 256 * (i >= 128));
+  }
+  for (let i = 0; i < 8; i++) {
+    const a = i >> 2,
+      b = (i >> 1) & 1,
+      c = i & 1;
+    const g = adder(a, b, c);
+    assert.equal(g.sum + 2 * g.carry, a + b + c);
+  }
+});
+test("Real two-qubit gates preserve norm and generate expected interference", () => {
+  const bell = simulate(["HA", "CX"]);
+  assert.deepEqual(bell, [Math.SQRT1_2, 0, 0, Math.SQRT1_2]);
+  const shots = sample(bell, 256);
+  assert.equal(shots[0] + shots[3], 256);
+  assert.ok(Math.abs(simulate(["HA", "ZA", "HA"])[2] - 1) < 1e-8);
+  for (const gate of ["XA", "XB", "HA", "HB", "ZA", "ZB", "CX"]) {
+    const v = simulate(["HA", "CX", "ZB", gate, gate]);
+    assert.ok(
+      Math.abs(v[0] - Math.SQRT1_2) < 1e-8 &&
+        Math.abs(v[3] + Math.SQRT1_2) < 1e-8,
+    );
+  }
+});

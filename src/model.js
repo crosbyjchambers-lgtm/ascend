@@ -85,7 +85,8 @@ export function stats(data, today) {
   const xp =
     totals.reduce((a, b) => a + b, 0) +
     Object.keys(data.lessons).length * 30 +
-    data.read.length * 25;
+    data.read.length * 25 +
+    Object.keys(data.computing?.done || {}).length * 30;
   const level = Math.floor(xp / 500) + 1;
   return {
     totals,
