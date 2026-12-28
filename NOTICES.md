@@ -1,0 +1,3 @@
+# Japanese character data
+
+The kanji readings, strokes, grades and English glosses in src/kanji.json are adapted from the [KANJIDIC project](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), copyright the [Electronic Dictionary Research and Development Group](https://www.edrdg.org/), via [David Luz Gouveia's kanji-data](https://github.com/davidluzgouveia/kanji-data). See the [EDRDG licence statement](https://www.edrdg.org/edrdg/licence.html). The adapted dataset is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It selects 2,136 Jōyō entries, groups them in the source's school grade order and retains at most five English glosses per character. The order is a study aid, not an official JLPT syllabus or current grade assignment.
