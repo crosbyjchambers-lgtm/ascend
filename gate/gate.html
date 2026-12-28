@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080912" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, noarchive" />
+    <title>Ascend • Private access</title>
+    <style>/* gate-style */</style>
+  </head>
+  <body>
+    <div class="landscape" aria-hidden="true">
+      <div class="embers"></div>
+    </div>
+    <div class="screen">
+      <header>
+        <svg viewBox="0 0 42 40" width="40" fill="none" aria-hidden="true">
+          <defs><linearGradient id="mark" x2=".8" y2="1">
+            <stop stop-color="#e8dcff" />
+            <stop offset=".55" stop-color="#ac80ff" />
+            <stop offset="1" stop-color="#7144ff" />
+          </linearGradient></defs>
+          <path d="M21 0 41 36 31 31 21 13 11 31 1 36Z M21 20 32 40 21 33 10 40Z" fill="url(#mark)" />
+        </svg>
+        ASCEND
+      </header>
+      <main>
+        <div class="eyebrow">
+          <svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true">
+            <path fill="currentColor" d="m6 0 5.5 7L6 14 .5 7Z" />
+            <path stroke="currentColor" fill="none" d="m11 2 4 5-4 5m8-5h25" />
+          </svg>
+          Private access
+        </div>
+        <h1>Welcome back<span>.</span></h1>
+        <p>Enter your password to unlock your dashboard.</p>
+        <form id="access" method="post" autocomplete="off">
+          <label for="password">Password</label>
+          <div class="field">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="12" rx="3" />
+              <path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/>
+            </svg>
+            <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required maxlength="128" autocapitalize="none" spellcheck="false" aria-describedby="status"/>
+            <button id="visibility" type="button" title="Show password" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                <path d="M2.2 12Q12-5 21.8 12Q12 29 2.2 12Z"/>
+                <circle cx="12" cy="12" r="3.2"/>
+                <path class="slash" d="M3 3l18 18"/>
+              </svg>
+            </button>
+          </div>
+          <button id="unlock" type="submit">
+            <span>Unlock Ascend</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+          <div id="status" role="alert" aria-live="polite"></div>
+        </form>
+        <noscript>Enable JavaScript to unlock Ascend.</noscript>
+      </main>
+    </div>
+    <script type="module">/* gate-script */</script>
+  </body>
+</html>

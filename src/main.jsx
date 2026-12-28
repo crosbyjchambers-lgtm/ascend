@@ -337,6 +337,16 @@ function App() {
             {[6, 7, 8].map(nav)}
           </nav>
           <div className="bottom">
+            {typeof window.lockAscend === "function" && (
+              <button
+                aria-label="Lock Ascend"
+                title="Lock Ascend"
+                onClick={() => window.lockAscend()}
+              >
+                <LockKeyhole />
+                <span>Lock Ascend</span>
+              </button>
+            )}
             {nav(9)}
             <button
               className="profile"

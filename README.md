@@ -1,12 +1,16 @@
 # Ascend
 
-[Open the public dashboard](https://ascend-hunter-hq.leafyferret128.chatgpt.site) · [Download the single-file app](https://github.com/crosbyjchambers-lgtm/ascend/raw/refs/heads/main/Ascend.zip)
+[Sign in to Ascend](https://ascend-hunter-hq.leafyferret128.chatgpt.site) · [Download the public offline demo](https://github.com/crosbyjchambers-lgtm/ascend/raw/refs/heads/main/Ascend.zip)
 
 ![Ascend dashboard showing the five training sections, daily quests and attributes](screenshot.png)
 
 ## Get started
 
-Open the website or unzip **Ascend.zip**, find **Ascend.html** and open it in a modern desktop browser. Keep the file at the same path if you use the download. Each browser, device and address has its own data. If local files do not support storage in your browser, use the hosted version or serve the download from localhost. There is no account or automatic sync.
+The hosted website requires a shared password each time you open or reload the dashboard. **Lock Ascend** in the sidebar immediately returns this tab to the password page. Save edits first. The Private Journal has a separate passphrase. Anyone who unlocks Ascend in your browser profile can see your local dashboard, so use separate browser profiles on shared devices.
+
+The public **Ascend.zip** and **docs/index.html** here are independent, unprotected demo copies. They contain no personal records, hosted credentials or password verifier. Opening them gives no access to the hosted app or anyone else's browser storage. Keep personal password-protected builds private.
+
+To run a download, unzip it, find **Ascend.html** and open it in a modern desktop browser. Keep the file at the same path if you use the download. Each browser, device and address has its own data. If local files do not support storage in your browser, use the hosted version or serve the download from localhost. There is no account or automatic sync.
 
 1. Choose your display name in Settings.
 2. Open Habit Tracker. Change the sample quests using the pencil or add your own. Completing one or more quests each day grows your streak. Open Analytics to see how ranks work.
@@ -44,7 +48,7 @@ The 216 review cards pair explanations with applied questions. Use the Sources t
 
 ## Protect your data
 
-The public app has no backend for personal data. Browser local storage holds your progress. Use one tab at a time. **Only the journal is encrypted.** It uses Web Crypto with PBKDF2-SHA256 (600,000 iterations, random salt) and AES-256-GCM with a new IV per save. It locks on leaving the section or after five minutes of inactivity. There is no passphrase recovery. Use a trusted browser and device. Browser storage and encryption do not protect against compromised devices, malicious scripts or an unlocked session.
+The hosted app checks the password on the server. Personal records stay on the device. Browser local storage holds your progress. Use one tab at a time. **Only the journal is encrypted.** It uses Web Crypto with PBKDF2-SHA256 (600,000 iterations, random salt) and AES-256-GCM with a new IV per save. It locks on leaving the section or after five minutes of inactivity. There is no passphrase recovery. Use a trusted browser and device. Browser storage and encryption do not protect against compromised devices, malicious scripts or an unlocked session.
 
 Use **Settings → Export backup** regularly and before clearing browser data, moving the file or changing devices. This JSON file includes the encrypted journal and the other data in plaintext. Keep it private and out of Git. Restore only your own backups. Restoring replaces existing data. Journal entries stay encrypted until you unlock them with your original passphrase.
 
@@ -59,6 +63,14 @@ npm run dev
 npm run build
 ```
 
-The Vite build bundles the app, fonts and artwork into one file at `dist/index.html`. The published snapshot is `docs/index.html`. Refresh that snapshot after building updates. The public website is hosted separately on Sites and does not automatically update on Git push.
+The Vite build bundles the app, fonts and artwork into one file at `dist/index.html`. The public demo snapshot is `docs/index.html`. The website runs separately on Sites. It does not automatically update on Git push.
+
+## Protected builds
+
+Run `node gate/build.mjs` after the Vite build. Deploy only the server module at `dist/server/index.js` with the Sites hosting manifest. Never publish the entire build directory. The gateway serves the sign-in screen on GET and returns the app only after a successful POST. It sets no session cookie. A short, per-worker retry limit reduces repeated attempts.
+
+Set `ASCEND_ACCESS` as a server secret. Its format is a random 16-byte salt and a 32-byte PBKDF2-SHA256 verifier (100,000 iterations), each encoded with standard Base64, separated by a dot. Keep both the password and verifier out of Git.
+
+For a personal offline copy, `node gate/build.mjs --personal` takes a passphrase from standard input without a trailing newline. Feed it through a hidden prompt. The resulting `dist/Ascend.html` contains the app encrypted with AES-256-GCM using PBKDF2-SHA256 (600,000 iterations). This protects the app file. Saved browser data still follows the storage rules above.
 
 See [data credits](NOTICES.md) and [third-party licences](licenses/).
