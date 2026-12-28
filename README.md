@@ -15,6 +15,16 @@ Open the website or unzip **Ascend.zip**, find **Ascend.html** and open it in a 
 5. Create a separate passphrase for Private Journal. Save entries before leaving the page or going idle.
 6. Open [Computer Training](https://ascend-hunter-hq.leafyferret128.chatgpt.site/#computer). Choose Start learning, or filter the path by track.
 
+## Psychology Study
+
+Choose **Mind Lab → [Psychology Study](https://ascend-hunter-hq.leafyferret128.chatgpt.site/#psychology)**. Start with the first lesson or choose **Patient cases** to explore 12 cases about self-protection, less visible forms of control and accountability. In *A room without a ramp*, compare what a trainee sees with what the patient may be weighing before choosing a response.
+
+- The 15 units include 60 lessons, 60 fictional scenario cards and 120 spaced review cards. Each case has four possible perspectives and feedback for every choice. Filter by topic, bookmark a lesson or choose **Try again** to revisit misses.
+- **Methods** walks through six frameworks with worked examples and limitations. **Checkpoint** mixes four concept questions and four cases. **Sources** links to research, lived experiences and professional guidance.
+- The first correct answer earns 25 XP for a lesson, 10 XP for a scenario or 25 XP for a method. Checkpoints are for practice. Study progress is stored locally and included in Settings backups.
+
+“Dark psychology” is used as an informal search term. This is educational material about recognizing harm and reasoning with uncertainty. Real care requires qualified supervision. Keep patient details out of Ascend.
+
 ## Computer Training
 
 Work through the 18 units in order, with six short lessons per unit. Each first quiz pass adds 30 XP. Each unit ends in a self-assessed project. **Projects → Capstones** offers six longer investigations. Notebook entries and project progress are local, unencrypted and included in Settings backups.

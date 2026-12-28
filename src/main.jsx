@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/space-grotesk/index.css";
 import {
+  ScanEye,
   Cpu,
   LayoutDashboard,
   Swords,
@@ -42,6 +43,7 @@ import { Lab } from "./lab";
 import { Journal } from "./journal";
 import { Planner, Preferences, Focus, clock } from "./tools";
 import "./style.css";
+import { Study } from "./psych/Study";
 import { Computer } from "./computing/Computer";
 
 function Gate() {
@@ -72,6 +74,7 @@ const pages = [
   ["Focus Timer", Timer],
   ["Settings", Settings],
   ["Computer Training", Cpu],
+  ["Psychology Study", ScanEye],
 ];
 const routes = [
   "home",
@@ -85,6 +88,7 @@ const routes = [
   "focus",
   "settings",
   "computer",
+  "psychology",
 ];
 const route = () => Math.max(0, routes.indexOf(location.hash.slice(1)));
 function Logo() {
@@ -276,6 +280,9 @@ function App() {
   const left =
     data.habits.length -
     (data.logs[today]?.filter((q) => q.id !== "bonus").length || 0);
+  const psychDue = Object.values(data.psych?.reviews || {}).filter(
+    (c) => c.due <= today,
+  ).length;
   const computingDue = Object.values(data.computing?.reviews || {}).filter(
     (c) => c.due <= today,
   ).length;
@@ -286,7 +293,9 @@ function App() {
       <button
         key={name}
         title={name}
-        aria-current={n === page ? "page" : undefined}
+        aria-current={
+          n === page || (page === 11 && n === 3) ? "page" : undefined
+        }
         onClick={() => go(n)}
       >
         <I />
@@ -398,7 +407,10 @@ function App() {
                   onClick={() => setModal("Notifications")}
                 >
                   <Bell size={19} />
-                  {(left > 0 || due > 0 || computingDue > 0) && <i />}
+                  {(left > 0 ||
+                    due > 0 ||
+                    computingDue > 0 ||
+                    psychDue > 0) && <i />}
                 </button>
               </div>
             </div>
@@ -418,6 +430,7 @@ function App() {
                 <Focus />,
                 <Preferences />,
                 <Computer />,
+                <Study />,
               ][page]
             }
           </div>
@@ -439,7 +452,12 @@ function App() {
                     ...data.library.map((g) => [g.title, BookOpen, 7]),
                     ...data.papers.map((p) => [p.title, Brain, 3]),
                   ].filter(([name]) =>
-                    name.toLowerCase().includes(search.toLowerCase()),
+                    (name === "Psychology Study"
+                      ? name + " dark psychology manipulation"
+                      : name
+                    )
+                      .toLowerCase()
+                      .includes(search.toLowerCase()),
                   );
                   return rows.length ? (
                     rows.map(([name, I, n], i) => (
@@ -474,6 +492,12 @@ function App() {
                     : "No reviews due. Learn a new card."}
                   <ChevronRight className="right" />
                 </button>
+                {psychDue > 0 && (
+                  <button className="row result" onClick={() => go(11)}>
+                    <ScanEye />
+                    {psychDue} psychology cards due
+                  </button>
+                )}
                 <button className="row result" onClick={() => go(10)}>
                   <Cpu />
                   {computingDue

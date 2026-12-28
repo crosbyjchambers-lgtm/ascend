@@ -196,7 +196,7 @@ function Papers({ draft, edit }) {
   );
 }
 export function Lab() {
-  const { data, update, toast } = useApp();
+  const { data, update, toast, go } = useApp();
   const [tab, set] = useState("Training"),
     [filter, choose] = useState("All topics"),
     [selected, open] = useState(null),
@@ -289,12 +289,23 @@ export function Lab() {
         sub={`Neuroscience & psychology · ${data.read.length} of ${articles.length} lessons complete`}
       />
       <Tabs
-        items={["Training", "Discoveries", "Hypotheses"]}
+        items={["Training", "Psychology Study", "Discoveries", "Hypotheses"]}
         value={tab}
-        set={set}
+        set={(v) => (v === "Psychology Study" ? go(11) : set(v))}
       />
       {tab === "Training" ? (
         <>
+          <button
+            className="psEntry"
+            onClick={() => go(11)}
+            aria-label="Open dark psychology course"
+          >
+            <span className="psLabel">Dark psychology · 60 lessons</span>
+            <h2>Psychology Study</h2>
+            <span>
+              Explore manipulation, patient perspectives and safer responses.
+            </span>
+          </button>
           <div className="row">
             <h2>Reading room</h2>
             <select

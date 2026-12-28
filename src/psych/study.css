@@ -1,0 +1,714 @@
+.psych,
+.psEntry {
+  --peach: #ffb397;
+  --flesh: #341f26;
+  --psline: #43303c;
+  --pale: #f5e3df;
+}
+.psych {
+  gap: 21px;
+}
+.psHero,
+.psEntry {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #190f1a;
+  border: 1px solid #60333a;
+  border-radius: 18px;
+}
+.psHero:before,
+.psEntry:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      #160d19f5,
+      #1b0c19db 32%,
+      #18091830 60%,
+      transparent 75%
+    ),
+    url(./psyche.webp) right 48%/93% auto no-repeat;
+}
+.psEntry {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+  flex-direction: column;
+  text-align: left;
+  padding: 23px 30px;
+  min-height: 135px;
+  justify-content: center;
+}
+.psEntry:hover {
+  border-color: #bc7361;
+}
+.psEntry:before {
+  background:
+    linear-gradient(90deg, #190e1a 40%, #190e1a88 63%, transparent 80%),
+    url(./psyche.webp) right 43%/52% auto no-repeat;
+}
+.psEntry h2 {
+  font-size: 26px;
+}
+.psEntry > span:last-child {
+  color: #e5d0d0;
+  font-size: 14px;
+  max-width: 64%;
+}
+.psHero {
+  gap: 13px;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 305px;
+  padding: 34px clamp(25px, 3.1vw, 54px);
+}
+.psHero h1 {
+  font-size: clamp(32px, 3.1vw, 50px);
+}
+.psHero p {
+  width: min(412px, 47%);
+  color: #e4d1d7;
+  line-height: 1.55;
+}
+.psProgress {
+  width: min(365px, 46%);
+  margin: 5px 0 8px;
+}
+.psProgress small {
+  color: #e6d4d8;
+  font-size: 13px;
+}
+.psProgress .bar {
+  height: 5px;
+}
+.psProgress .bar i {
+  background: linear-gradient(90deg, #f37468, #ffbe92);
+}
+.psLabel {
+  font: 650 12px/1.6 var(--heading);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--peach);
+}
+.psLabel button {
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+.psLabel button:hover {
+  text-decoration: underline;
+}
+.psLabel span {
+  opacity: 0.6;
+}
+.psych .link,
+.psych summary {
+  color: var(--peach);
+  font-size: 14px;
+  cursor: pointer;
+}
+.psych .link:hover,
+.psych summary:hover {
+  color: white;
+}
+.psych .btn.psPrimary {
+  background: linear-gradient(110deg, #ffc29d, #ff977f);
+  color: #2f151c;
+  border-color: #ffb9a1;
+  box-shadow: 0 3px 20px #e0604a18;
+  font-weight: 650;
+}
+.psych .psPrimary:hover:not(:disabled) {
+  background: #ffd6bb;
+}
+.psTabs {
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.psTabs button,
+.psChoices button {
+  background: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 540;
+  gap: 8px;
+  color: #b5b2c5;
+  font-size: 14px;
+}
+.psTabs button:hover,
+.psChoices button:hover {
+  background: #1d1d2b;
+  color: #fff;
+}
+.psTabs button[aria-pressed="true"],
+.psChoices button[aria-pressed="true"] {
+  background: var(--flesh);
+  color: var(--peach);
+}
+.psFilters input,
+.psFilters select {
+  font-size: 14px;
+}
+.psFilters select {
+  padding-block: 9px;
+  max-width: 100%;
+}
+.psSearch {
+  width: 200px;
+  position: relative;
+  margin-left: auto;
+}
+.psSearch input {
+  padding: 9px 12px 9px 34px;
+}
+.psSearch svg {
+  position: absolute;
+  left: 11px;
+  color: var(--muted);
+}
+.psGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.17fr) minmax(250px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.psUnits {
+  gap: 12px;
+}
+.psUnit.panel {
+  padding: 0;
+}
+.psUnitHead {
+  width: 100%;
+  text-align: left;
+  padding: 17px 20px;
+  gap: 14px;
+  border-radius: 15px;
+}
+.psUnitHead:hover {
+  background: #ffffff06;
+}
+.psUnitHead small {
+  color: #b4b1c4;
+  font-size: 13px;
+}
+.psUnitHead h3 {
+  font-size: 18px;
+  margin-top: 4px;
+  line-height: 1.25;
+}
+.psUnitHead .right {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.psUnitHead > svg {
+  color: #a5a1b3;
+}
+.psUnitHead[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+.psUnit.expanded {
+  border-color: #51363f;
+}
+.psNumber {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 43px;
+  height: 43px;
+  background: #222130;
+  border-radius: 12px;
+  color: #cac6de;
+  font: 600 17px var(--heading);
+}
+.expanded .psNumber {
+  background: var(--flesh);
+  color: var(--peach);
+}
+.psList {
+  border-top: 1px solid var(--line);
+  padding: 17px 20px 13px;
+}
+.psList p {
+  line-height: 1.6;
+  font-size: 15px;
+  color: #bab6c7;
+  margin-bottom: 12px;
+}
+.psList button {
+  width: 100%;
+  border-radius: 8px;
+  text-align: left;
+  min-height: 45px;
+  padding: 9px 10px;
+  color: #e9e7f1;
+  font-weight: 500;
+}
+.psList button:hover,
+.psSide button:hover {
+  background: #ffffff09;
+}
+.psList button span {
+  color: var(--peach);
+  width: 32px;
+  flex: none;
+  font: 600 14px var(--heading);
+}
+.psList button small {
+  flex: none;
+  white-space: nowrap;
+}
+.psSide .panel {
+  padding: 22px;
+}
+.psSide .panel:first-child {
+  gap: 5px;
+}
+.psSide .panel:first-child h3 {
+  margin-bottom: 10px;
+}
+.psSide h3 {
+  font-size: 19px;
+}
+.psSide button {
+  text-align: left;
+  border-radius: 9px;
+  padding: 11px 8px;
+  gap: 14px;
+  font-weight: 550;
+}
+.psSide svg {
+  width: 19px;
+  color: var(--peach);
+}
+.psSide button small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #b5b0c1;
+}
+.psSide p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #bdb9c8;
+}
+.psSide article {
+  gap: 10px;
+  background: linear-gradient(140deg, #211722, #14141f);
+}
+.psych .reading {
+  max-width: 810px;
+}
+.psych .reading h1 {
+  font-size: clamp(26px, 2.5vw, 36px);
+}
+.psych .reading p {
+  font-size: 16px;
+  line-height: 1.73;
+  color: #d2ceda;
+}
+.psych .reading p + p {
+  margin-top: 8px;
+}
+.psych .reading article {
+  border-left: 3px solid #c87b6a;
+  background: #261c27;
+  border-radius: 4px 12px 12px 4px;
+}
+.psDebrief h3 {
+  margin-bottom: 9px;
+  color: #ffd3c0;
+}
+.psDebrief details {
+  margin-top: 11px;
+}
+.psDebrief details div,
+.psSource {
+  margin-top: 14px;
+}
+.psych .psDebrief details p,
+.psych .psSource p {
+  font-size: 14px;
+  color: #bfb9cb;
+  margin-top: 6px;
+}
+.psSource .link {
+  display: inline;
+  font-size: 15px;
+}
+.psMore {
+  padding: 15px 17px;
+  background: #1a1926;
+  border-radius: 10px;
+}
+.psMore summary {
+  font-weight: 550;
+  font-size: 15px;
+}
+.psMore p {
+  margin-top: 10px;
+}
+.psLens {
+  border: 1px solid var(--psline);
+  border-radius: 12px;
+  padding: 18px;
+  background: linear-gradient(115deg, #211824, #141320);
+  gap: 10px;
+}
+.psLens svg,
+.psLens h3 {
+  color: var(--peach);
+}
+.psych .psLens p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #bfbac9;
+}
+.psChoices {
+  gap: 4px;
+}
+.psChoices button {
+  font-size: 13px;
+  padding: 8px 10px;
+}
+.psVoice {
+  font-size: 16px;
+  line-height: 1.65;
+  padding: 5px 0;
+  color: var(--pale);
+}
+.psVoice.quoted {
+  font-size: 18px;
+  line-height: 1.55;
+}
+.psAnswer {
+  gap: 10px;
+}
+.psAnswer h3 {
+  line-height: 1.5;
+}
+.psOption {
+  border: 1px solid #333243;
+  background: #1a1926;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.psOption span {
+  font-weight: 600;
+  color: #bab6ca;
+  background: #ffffff0c;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+.psOption:disabled {
+  opacity: 1;
+}
+.psOption:hover:not(:disabled) {
+  border-color: #cb998a;
+}
+.psOption.hit {
+  background: #122e2a;
+  border-color: #418670;
+}
+.psOption.miss {
+  background: #391c2a;
+  border-color: #ad546a;
+}
+.psFeedback {
+  line-height: 1.7;
+  color: #d3cddc;
+  font-size: 15px;
+  padding: 8px 0;
+}
+.psFlash {
+  align-items: center;
+  text-align: center;
+  gap: 26px;
+}
+.psFlash .row:first-child {
+  width: 100%;
+}
+.psFlash .row {
+  justify-content: center;
+}
+.psFlash h2 {
+  line-height: 1.4;
+}
+.psTotals,
+.psMethods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.psTotals div {
+  padding: 15px 10px;
+  background: #1e1c29;
+  text-align: center;
+  border-radius: 12px;
+}
+.psTotals h2 {
+  color: var(--peach);
+}
+.psMethods button {
+  align-items: flex-start;
+  text-align: left;
+}
+.psMethods button:hover {
+  border-color: #b57867;
+}
+.psMethods button p {
+  font-size: 15px;
+}
+.psMethods .link {
+  margin-top: auto;
+}
+.psych .reading select {
+  width: 100%;
+}
+@media (max-width: 1230px) {
+  .psMethods {
+    grid-template-columns: 1fr 1fr;
+  }
+  .psTabs button {
+    padding: 8px 11px;
+  }
+  .psHero:before {
+    background-size:
+      auto,
+      auto 115%;
+    background-position:
+      center,
+      57% 50%;
+  }
+  .psFilters h2 {
+    width: 100%;
+  }
+  .psSearch {
+    margin: 0;
+    flex: 1;
+    min-width: 150px;
+  }
+}
+@media (max-width: 1040px) {
+  .psGrid {
+    grid-template-columns: 1fr;
+  }
+  .psSide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .psTabs button {
+    padding: 9px 8px;
+    font-size: 13px;
+  }
+  .psTabs {
+    gap: 3px;
+  }
+  .psHero {
+    min-height: 276px;
+  }
+  .psHero p {
+    width: 55%;
+  }
+  .psProgress {
+    width: 55%;
+  }
+}
+@media (max-width: 760px) {
+  .psTabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .psTabs button {
+    justify-content: center;
+  }
+  .psMethods,
+  .psSide {
+    grid-template-columns: 1fr;
+  }
+  .psUnitHead {
+    padding: 14px;
+    gap: 10px;
+  }
+  .psNumber {
+    width: 33px;
+    height: 36px;
+    font-size: 15px;
+  }
+  .psUnitHead h3 {
+    font-size: 16px;
+  }
+  .psList {
+    padding: 13px;
+  }
+  .psFilters select {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1;
+  }
+  .psHero {
+    padding: 23px 20px;
+    gap: 13px;
+  }
+  .psHero:before {
+    background-position:
+      center,
+      56% 47%;
+  }
+  .psHero p {
+    width: 64%;
+    font-size: 14px;
+  }
+  .psProgress {
+    width: 66%;
+  }
+  .psEntry {
+    padding: 16px 18px;
+  }
+  .psEntry:before {
+    background-size:
+      auto,
+      auto 102%;
+  }
+}
+@media (max-width: 570px) {
+  .psych {
+    gap: 16px;
+  }
+  .psHero:before {
+    background:
+      linear-gradient(90deg, #130c17ed 0%, #170c18b0 52%, #170c1840),
+      url(./psyche.webp) 64% 50% / auto 100%;
+  }
+  .psHero h1 {
+    font-size: 29px;
+    max-width: 70%;
+  }
+  .psHero p {
+    width: 78%;
+  }
+  .psProgress {
+    width: 84%;
+  }
+  .psProgress small {
+    font-size: 12px;
+  }
+  .psLabel {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .psTabs button svg {
+    display: none;
+  }
+  .psTabs button {
+    padding: 10px 0;
+    font-size: 12px;
+  }
+  .psSearch {
+    min-width: 100%;
+  }
+  .psFilters select {
+    font-size: 13px;
+  }
+  .psFilters input {
+    font-size: 16px;
+  }
+  .psList button {
+    padding: 9px 3px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  .psList button small {
+    font-size: 11px;
+  }
+  .psTotals {
+    gap: 6px;
+  }
+  .psTotals div {
+    padding: 12px 3px;
+  }
+  .psEntry:before {
+    background-position:
+      center,
+      75% 50%;
+    background-image:
+      linear-gradient(90deg, #190e1aec 0%, #190e1a9c 52%, transparent),
+      url(./psyche.webp);
+  }
+  .psEntry h2 {
+    font-size: 21px;
+  }
+  .psEntry > span:last-child {
+    font-size: 13px;
+    max-width: 72%;
+  }
+  .psLens {
+    padding: 13px;
+  }
+  .psChoices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .psChoices button {
+    padding: 8px 1px;
+    font-size: 12px;
+  }
+  .psOption {
+    padding: 10px;
+    gap: 9px;
+    font-size: 14px;
+  }
+  .psVoice.quoted {
+    font-size: 16px;
+  }
+}
+
+.psUnitHead:disabled {
+  opacity: 1;
+  cursor: default;
+  background: transparent;
+}
+.psActions .btn:not(.psPrimary) {
+  color: #ffe2d5;
+  border-color: #895745;
+  background: #22131ed9;
+}
+.psActions .btn:not(.psPrimary):hover {
+  background: #472335;
+}
+@media (max-width: 570px) {
+  .psActions {
+    gap: 8px;
+  }
+  .psActions .btn {
+    padding: 11px 10px;
+    font-size: 13px;
+  }
+  .psActions .btn svg {
+    width: 15px;
+  }
+}
+@media (max-width: 355px) {
+  .psActions .btn {
+    padding: 11px 8px;
+    font-size: 12px;
+  }
+  .psActions .btn svg {
+    display: none;
+  }
+}
