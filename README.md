@@ -1,12 +1,12 @@
 # Ascend
 
-[Open the public dashboard](https://ascend-hunter-hq.leafyferret128.chatgpt.site) · [Download the single-file app](https://github.com/crosbyjchambers-lgtm/ascend/releases/latest/download/Ascend.html)
+[Open the public dashboard](https://ascend-hunter-hq.leafyferret128.chatgpt.site) · [Download the single-file app](https://github.com/crosbyjchambers-lgtm/ascend/raw/refs/heads/main/Ascend.zip)
 
 ![Ascend dashboard showing the four training sections, daily quests and attributes](screenshot.png)
 
 ## Get started
 
-Open the website or download **Ascend.html** and open it in a modern desktop browser. Keep the file at the same path if you use the download. Each browser, device and address has its own data. If local files do not support storage in your browser, use the hosted version or serve the download from localhost. There is no account or automatic sync.
+Open the website or unzip **Ascend.zip**, find **Ascend.html** and open it in a modern desktop browser. Keep the file at the same path if you use the download. Each browser, device and address has its own data. If local files do not support storage in your browser, use the hosted version or serve the download from localhost. There is no account or automatic sync.
 
 1. Choose your display name in Settings.
 2. Open Habit Tracker. Change the sample quests using the pencil or add your own. Completing one or more quests each day grows your streak. Open Analytics to see how ranks work.
