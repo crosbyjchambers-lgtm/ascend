@@ -1,4 +1,5 @@
 :root {
+  --room-sprite: url(./rooms.webp);
   color-scheme: dark;
   --bg: #09090f;
   --card: #12121c;
@@ -499,7 +500,7 @@ header {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url(./rooms.webp) var(--pos) / 202% 202%;
+  background: var(--room-sprite) var(--pos) / 202% 202%;
   transition: transform 0.4s;
 }
 .room:after,

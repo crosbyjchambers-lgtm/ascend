@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/space-grotesk/index.css";
@@ -21,24 +21,15 @@ import {
   Flame,
   PanelLeft,
   ChevronRight,
-  X,
-  Plus,
   BookOpen,
-  ArrowUpRight,
-  ArrowRight,
-  Shield,
-  Zap,
-  Check,
-  ChevronsUp,
-  Menu,
   LockKeyhole,
-  NotebookPen,
   ScrollText,
   ChevronsUpDown,
 } from "lucide-react";
-import { Context, useApp, Modal, Bar } from "./ui";
+import { Context, useApp, Modal } from "./ui";
 import { dateKey, nice, stats, initial } from "./model";
-import { Tracker, Quests, Radar, Heatmap, Analytics } from "./tracker";
+import { Tracker, Analytics } from "./tracker";
+import { dayView, enroll, recoveryDue } from "./habits/engine";
 import { Dojo } from "./dojo";
 import { Lab } from "./lab";
 import { Journal } from "./journal";
@@ -117,76 +108,47 @@ function Logo() {
 }
 const rooms = [1, 2, 3, 4, 10, 12];
 function Home() {
-  const { data, st, go, today } = useApp();
-  const done = data.logs[today]?.filter((x) => x.id !== "bonus").length || 0;
-  const next =
-    data.habits.length === done ? "View habit tracker" : "View daily quests";
+  const { go } = useApp();
   return (
-    <>
-      <section className="hero">
-        <div className="row rank">
-          <span>
-            <Shield size={15} fill="#ad85ff33" />
-            {st.rank}-RANK
-          </span>
-          <b /> LEVEL {String(st.level).padStart(2, "0")}
+    <Tracker home>
+      <div className="hqRooms stack">
+        <h2>Training rooms</h2>
+        <div className="rooms">
+          {rooms.map((n, i) => {
+            const [name, I] = pages[n];
+            return (
+              <button
+                key={name}
+                className={"room skin" + i}
+                onClick={() => go(n)}
+              >
+                <div className="art" />
+                <div className="row">
+                  <span className="tile">
+                    <I />
+                  </span>
+                </div>
+                <div>
+                  <h2>{name}</h2>
+                  <span>
+                    {
+                      [
+                        "Daily quests & stats",
+                        "Japanese training facility",
+                        "Neuroscience & psychology",
+                        "Personal reflections",
+                        "Code, hardware & quantum",
+                        "Power & charisma",
+                      ][i]
+                    }
+                  </span>
+                </div>
+              </button>
+            );
+          })}
         </div>
-        <h1>
-          Welcome back, <em>{data.name}.</em>
-        </h1>
-        <div className="xp">
-          <div className="row">
-            <Zap size={15} fill="currentColor" />
-            <strong>{st.xp % 500}</strong> / 500 XP{" "}
-            <small className="right">Level {st.level + 1}</small>
-          </div>
-          <Bar pct={(st.xp % 500) / 5} />
-        </div>
-        <button className="btn primary" onClick={() => go(1)}>
-          <ScrollText size={17} />
-          {next}
-        </button>
-      </section>
-      <div className="rooms">
-        {rooms.map((n, i) => {
-          const [name, I] = pages[n];
-          return (
-            <button
-              key={name}
-              className={"room skin" + i}
-              onClick={() => go(n)}
-            >
-              <div className="art" />
-              <div className="row">
-                <span className="tile">
-                  <I />
-                </span>
-              </div>
-              <div>
-                <h2>{name}</h2>
-                <span>
-                  {
-                    [
-                      "Daily quests & stats",
-                      "Japanese training facility",
-                      "Neuroscience & psychology",
-                      "Personal reflections",
-                      "Code, hardware & quantum",
-                      "Power & charisma",
-                    ][i]
-                  }
-                </span>
-              </div>
-            </button>
-          );
-        })}
       </div>
-      <div className="split">
-        <Quests home />
-        <Radar />
-      </div>
-      <Heatmap />
-    </>
+    </Tracker>
   );
 }
 function App() {
@@ -200,9 +162,12 @@ function App() {
     [error, setError] = useState("");
   const [data, setData] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("ascend:v1")) || initial();
+      return enroll(
+        JSON.parse(localStorage.getItem("ascend:v1")) || initial(),
+        today,
+      );
     } catch {
-      return initial();
+      return enroll(initial(), today);
     }
   });
   const [timer, setTimer] = useState({ seconds: 1500, minutes: 25, end: null });
@@ -252,8 +217,11 @@ function App() {
     };
     window.addEventListener("hashchange", change);
     window.addEventListener("keydown", key);
-    const id = setInterval(() => setDay(dateKey()), 5000);
+    const refreshDay = () => setDay(dateKey());
+    const id = setInterval(refreshDay, 1000);
+    document.addEventListener("visibilitychange", refreshDay);
     return () => {
+      document.removeEventListener("visibilitychange", refreshDay);
       clearInterval(id);
       window.removeEventListener("hashchange", change);
       window.removeEventListener("keydown", key);
@@ -286,9 +254,9 @@ function App() {
     ? Math.max(0, Math.ceil((timer.end - now) / 1000))
     : timer.seconds;
   const close = () => setModal("");
-  const left =
-    data.habits.length -
-    (data.logs[today]?.filter((q) => q.id !== "bonus").length || 0);
+  const plan = dayView(data, today);
+  const left = plan.planned - plan.done;
+  const trialDue = !!recoveryDue(data, today);
   const triadDue = Object.values(data.triad?.cards || {}).filter(
     (c) => c.due <= today,
   ).length;
@@ -429,7 +397,8 @@ function App() {
                   onClick={() => setModal("Notifications")}
                 >
                   <Bell size={19} />
-                  {(left > 0 ||
+                  {(trialDue ||
+                    left > 0 ||
                     due > 0 ||
                     computingDue > 0 ||
                     psychDue > 0 ||
@@ -519,6 +488,12 @@ function App() {
                     : "No reviews due. Learn a new card."}
                   <ChevronRight className="right" />
                 </button>
+                {trialDue && (
+                  <button className="row result" onClick={() => go(1)}>
+                    <Swords />
+                    Rune trial available · Unlock bonus
+                  </button>
+                )}
                 {triadDue > 0 && (
                   <button className="row result" onClick={() => go(12)}>
                     <Crown />
@@ -553,3 +528,5 @@ function App() {
 }
 createRoot(document.getElementById("root")).render(<App />);
 import "./style2.css";
+
+import "./habits/habits.css";

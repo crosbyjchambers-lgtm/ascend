@@ -1,0 +1,365 @@
+dialog:has(.quest-builder) {
+  width: min(540px, 94vw);
+  max-height: 92dvh;
+  background:
+    linear-gradient(155deg, #20193266, transparent 215px), var(--card);
+  border-color: #3b3450;
+  box-shadow: 0 18px 80px #0009;
+}
+
+dialog:has(.quest-builder) > .pad {
+  max-height: calc(92dvh - 2px);
+  gap: 15px;
+}
+
+.quest-builder,
+.qb-panel:not([hidden]),
+.qb-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 15px;
+}
+
+.qb-between,
+.qb-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qb-tabs,
+.qb-pair,
+.qb-days {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.qb-tabs {
+  background: #0c0c15;
+  padding: 4px;
+  border: 1px solid #2b283c;
+  border-radius: 12px;
+  gap: 4px;
+}
+
+.qb-tabs button {
+  justify-content: center;
+  min-height: 37px;
+  color: #afaec2;
+  font-weight: 550;
+  font-size: 13.5px;
+  border-radius: 8px;
+}
+
+.qb-tabs button:hover,
+.qb-days button:hover,
+.qb-repeat .qb-between button:hover {
+  background-color: #211f2e;
+  color: white;
+}
+
+.qb-tabs [aria-selected="true"],
+.qb-tabs [aria-selected="true"]:hover {
+  color: #d6c1ff;
+  background: linear-gradient(100deg, #36245c, #271d40);
+  box-shadow: inset 0 0 0 1px #9066ed55;
+}
+
+.quest-builder :is(input, select, textarea) {
+  padding-block: 9px;
+  padding-left: 11px;
+  width: 100%;
+}
+
+.quest-builder :is(input, select, textarea):focus {
+  border-color: #ae86fd;
+  box-shadow: 0 0 0 3px #8950ff29;
+  outline: none;
+}
+
+.qb-pair label:only-child {
+  grid-column: 1 / -1;
+}
+
+.qb-search {
+  position: relative;
+}
+
+.qb-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a49ebc;
+  pointer-events: none;
+}
+
+.qb-search input[type="search"] {
+  padding-left: 37px;
+  height: 100%;
+}
+
+.qb-summary {
+  color: #d4c2f9;
+  font-size: 13px;
+  font-weight: 550;
+  margin-bottom: -5px;
+}
+
+.qb-fields,
+.qb-results {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #504567 transparent;
+  margin: -5px -13px -5px -5px;
+  padding: 5px 13px 5px 5px;
+  scroll-padding-block: 8px;
+}
+
+.qb-results {
+  height: 455px;
+}
+
+.qb-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: "icon name xp next" "icon tip tip next";
+  align-items: center;
+  gap: 4px 11px;
+  width: 100%;
+  padding: 13px 11px 13px 13px;
+  background: #191924;
+  border-radius: 11px;
+  border: 1px solid #2e2d40;
+  text-align: left;
+}
+
+.qb-card + .qb-card {
+  margin-top: 9px;
+}
+
+.qb-card:hover,
+.qb-card:focus-visible {
+  border-color: #7956bd;
+  background: #201b32;
+}
+
+.qb-symbol {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--qb-color) 11%, transparent);
+  color: var(--qb-color);
+}
+
+.qb-card strong {
+  grid-area: name;
+}
+.qb-card small {
+  grid-area: tip;
+  font-size: 12.5px;
+  color: #afadc2;
+}
+.qb-card > svg {
+  grid-area: next;
+  color: #88869e;
+}
+.qb-card > .qb-added {
+  color: #54dfbc;
+}
+.qb-card:hover > svg {
+  color: #c9a9ff;
+}
+
+.qb-reward {
+  grid-area: xp;
+  color: #bf9eff;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.qb-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 100%;
+}
+
+.qb-empty svg {
+  color: var(--muted);
+}
+
+.qb-fields {
+  display: grid;
+  gap: 13px;
+}
+
+.qb-fields label,
+.qb-repeat {
+  color: #cecbdf;
+  font-size: 13px;
+  font-weight: 550;
+  gap: 6px;
+}
+
+.qb-fields .link {
+  font-size: 12px;
+}
+.qb-fields small {
+  font-weight: 400;
+}
+.qb-fields textarea {
+  line-height: 1.45;
+}
+#qb-name {
+  margin-top: 6px;
+}
+.qb-fields [aria-invalid="true"] {
+  border-color: #d97a83;
+}
+
+.qb-repeat .qb-between button {
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  color: #bdbad0;
+}
+
+.qb-days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.qb-days button {
+  background: #171720;
+  border: 1px solid #37364a;
+  border-radius: 8px;
+  min-height: 38px;
+  font-size: 12px;
+  color: #b8b7cd;
+}
+
+.qb-repeat button[aria-pressed="true"],
+.qb-repeat .qb-between button[aria-pressed="true"] {
+  color: #d6bcff;
+  border-color: #624496;
+  background: #2d204a;
+}
+
+.qb-repeat button[aria-pressed="true"]:hover {
+  border-color: #9972dd;
+  background: #39285a;
+}
+
+.qb-footer {
+  border-top: 1px solid #2d2b3c;
+  padding-top: 15px;
+}
+.qb-footer .btn:only-child {
+  width: 100%;
+}
+.qb-footer [role="alert"] {
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+@media (max-width: 460px) {
+  .qb-area,
+  .qb-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .qb-tabs button {
+    font-size: 12.5px;
+    gap: 5px;
+  }
+  .qb-days {
+    gap: 4px;
+  }
+  .qb-days button {
+    font-size: 11px;
+  }
+  .qb-card {
+    padding: 11px;
+    grid-template-areas: "icon name xp" "tip tip tip";
+    grid-template-columns: auto 1fr auto;
+    gap: 6px 8px;
+  }
+  .qb-card > svg:not(.qb-added) {
+    display: none;
+  }
+  .qb-card > .qb-added {
+    grid-area: icon;
+    justify-self: end;
+    transform: translate(5px, 10px);
+    background: #161920;
+    border-radius: 50%;
+  }
+  .qb-symbol {
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+  }
+  .qb-card strong {
+    font-size: 13.5px;
+  }
+  .qb-card small {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 370px) {
+  .qb-tabs button svg {
+    display: none;
+  }
+  .qb-pair select {
+    padding-left: 8px;
+    padding-right: 24px;
+    font-size: 13px;
+  }
+  .qb-fields input::placeholder {
+    font-size: 12px;
+  }
+  .qb-footer .btn {
+    padding-inline: 12px;
+  }
+}
+
+@media (min-width: 511px) and (max-height: 795px) {
+  dialog:has(.quest-builder) > .pad {
+    padding-block: 16px;
+  }
+  dialog:has(.quest-builder) > .pad,
+  .quest-builder,
+  .qb-form {
+    gap: 11px;
+  }
+  .qb-fields {
+    gap: 10px;
+  }
+  .quest-builder :is(input, select, textarea) {
+    padding-block: 7px;
+  }
+  .qb-footer {
+    padding-top: 11px;
+  }
+}
+
+@media (max-height: 490px) {
+  dialog:has(.quest-builder) > .pad {
+    max-height: none;
+  }
+  .qb-results {
+    height: auto;
+  }
+}

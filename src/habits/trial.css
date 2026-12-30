@@ -1,0 +1,264 @@
+dialog:has(.rune-trial) {
+  background: linear-gradient(155deg, #1b142b, #11111c 48%);
+  border-color: #59407b;
+  box-shadow:
+    0 16px 72px #020008a6,
+    inset 0 1px #e8dbff0d;
+}
+.rune-trial {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.rt-access {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.rt-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: #c0b8d6;
+  font-variant-numeric: tabular-nums;
+}
+.rt-progress span:first-child {
+  color: #cdaaff;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+.rt-progress div {
+  flex: 1;
+  display: flex;
+  gap: 5px;
+}
+.rt-progress i {
+  background: #383249;
+  height: 4px;
+  border-radius: 5px;
+  flex: 1;
+}
+.rt-progress .rt-current {
+  background: #bc98ff;
+  box-shadow: 0 0 10px #a85bff87;
+}
+.rt-progress .rt-done {
+  background: #6ee7d2;
+}
+.rt-board {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  border: 1px solid #583c78;
+  border-radius: 14px;
+  padding: 26px 12px 30px;
+  background:
+    radial-gradient(ellipse at 50% 100%, #a662fa36, transparent 68%),
+    radial-gradient(ellipse at 105% 0%, #f753ac20, transparent 48%), #0e0a19;
+}
+.rt-seal {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  width: 100%;
+  min-width: 345px;
+  color: #cdaaff32;
+  stroke-width: 0.7;
+}
+.rt-board h3 {
+  font-size: 20px;
+  text-shadow: 0 2px 6px #000;
+}
+.rt-sequence {
+  display: flex;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 12px);
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+}
+.rt-sequence li,
+.rt-keys button {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+  min-width: 0;
+  min-height: 84px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #f2ecff;
+  background: linear-gradient(#302347, #191329);
+  border: 1px solid #8058b0;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 2px #eca9ff0a,
+    0 4px 14px #05030d40;
+}
+.rt-sequence li {
+  flex: 0 1 72px;
+}
+.rt-glyph {
+  width: 30px;
+  height: 30px;
+  fill: color-mix(in srgb, currentColor 14%, transparent);
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(
+    0 0 6px color-mix(in srgb, currentColor 52%, transparent)
+  );
+}
+.rt-unknown {
+  font: 550 21px var(--heading);
+  color: #ada2c5;
+}
+.rt-sequence li:has(.rt-unknown) {
+  border-color: #524269;
+  background: #100d20e0;
+}
+.rt-sequence li.rt-next {
+  border-color: #bb8aff;
+  box-shadow:
+    0 0 16px #ad59ff4d,
+    inset 0 0 22px #ad59ff35;
+}
+.rt-sequence .rt-hit {
+  border-color: #5ac6ba;
+  background: #122028f2;
+}
+.rt-tag {
+  position: absolute;
+  top: -8px;
+  background: #83ebd3;
+  color: #0d0b15;
+  padding: 2px;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+}
+.rt-tag.lucide {
+  stroke-width: 3;
+}
+.rt-board .rt-miss {
+  color: #ffafc5;
+}
+.rt-sequence li.rt-miss {
+  background: #341625;
+  border-color: #fa80aa;
+}
+.rt-miss .rt-tag {
+  background: #ff92b5;
+}
+.rune-trial > p {
+  color: #cdc6de;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.rune-trial .rt-guide {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #f4efff;
+  min-height: 62px;
+  border-block: 1px solid #2a2739;
+  padding: 10px 4px;
+}
+.rt-guide svg {
+  color: #c5a3ff;
+}
+.rt-guide small {
+  color: #b7b0ca;
+  font-weight: 400;
+  display: block;
+}
+.rt-guide input[type="checkbox"] {
+  accent-color: #8f57fb;
+  height: 20px;
+  width: 20px;
+  margin: 0 0 0 auto;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.rt-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.rt-keys button {
+  background: #1b1a29;
+  border-color: #3b384d;
+  min-height: 91px;
+}
+.rt-keys kbd {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  color: #c4bfd9;
+  font: 500 11px var(--heading);
+}
+.rt-keys button:enabled:hover {
+  border-color: var(--rt-color);
+}
+.rt-keys button.rt-lit,
+.rt-keys button:enabled:active {
+  border-color: var(--rt-color);
+  background: color-mix(in srgb, var(--rt-color) 20%, #141223);
+  box-shadow: inset 0 0 18px
+    color-mix(in srgb, var(--rt-color) 20%, transparent);
+  opacity: 1;
+}
+.rune-trial .btn {
+  min-height: 44px;
+}
+.rune-trial .rt-review {
+  background: transparent;
+  color: #d1bbff;
+}
+@media (max-width: 480px), (max-height: 605px) {
+  .rune-trial {
+    gap: 12px;
+  }
+  .rt-progress,
+  .rt-keys {
+    gap: 7px;
+  }
+  .rt-board {
+    padding: 18px 5px 20px;
+  }
+  .rt-board h3 {
+    font-size: 18px;
+  }
+  .rt-sequence {
+    gap: 4px;
+    margin-top: 16px;
+  }
+  .rt-sequence li,
+  .rt-keys button {
+    font-size: 12px;
+    min-height: 69px;
+  }
+  .rt-glyph {
+    width: 24px;
+    height: 24px;
+  }
+  .rt-keys kbd {
+    top: 3px;
+    right: 4px;
+  }
+}

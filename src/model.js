@@ -1,3 +1,4 @@
+import { starter, bonusPool } from "./habits/catalog.js";
 export const dateKey = (d = new Date()) =>
   [
     d.getFullYear(),
@@ -19,22 +20,12 @@ export const attributes = [
   "Hygiene",
   "Relationships",
 ];
-export const defaults = [
-  "Take a 15-minute walk",
-  "Strength training or recovery",
-  "Read for 20 minutes",
-  "Get ready for the day",
-  "Complete dental care",
-  "Check in with a friend",
-];
 export const initial = () => ({
   version: 1,
   name: "Hunter",
-  habits: defaults.map((title, cat) => ({
-    title,
-    cat,
-    id: "q" + cat,
-    xp: [30, 40, 30, 15, 15, 20][cat],
+  habits: starter.map((quest, i) => ({
+    ...quest,
+    id: "starter-" + i,
     start: dateKey(),
   })),
   logs: {},
@@ -48,25 +39,14 @@ export const initial = () => ({
   bookmarks: [],
   read: [],
 });
-const bonus = [
-  "Explore a new walking route",
-  "Practice a balance exercise",
-  "Explain one new idea in your own words",
-  "Prepare an outfit for tomorrow",
-  "Change your pillowcase",
-  "Thank someone for something specific",
-  "Take a screen-free stretch break",
-  "Try a gentle mobility routine",
-  "Practice five minutes of quiet focus",
-  "Organize your wardrobe",
-  "Clean your phone screen",
-  "Ask someone about their day",
-];
 export function challenge(day) {
-  const n =
-    ((Math.floor(Date.parse(day) / 86400000) % bonus.length) + bonus.length) %
-    bonus.length;
-  return { id: "bonus", title: bonus[n], cat: n % 6, xp: 50 };
+  const n = Math.floor(Date.parse(day) / 86400000);
+  return {
+    ...bonusPool[
+      ((n % bonusPool.length) + bonusPool.length) % bonusPool.length
+    ],
+    id: "bonus",
+  };
 }
 export function stats(data, today) {
   const totals = attributes.map(() => 0);

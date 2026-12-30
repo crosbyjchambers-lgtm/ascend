@@ -2,7 +2,9 @@
 
 [Sign in to Ascend](https://ascend-hunter-hq.leafyferret128.chatgpt.site) · [Download the public offline demo](https://github.com/crosbyjchambers-lgtm/ascend/raw/refs/heads/main/Ascend.zip)
 
-![Ascend dashboard showing the six training sections, daily quests and attributes](screenshot.png)
+![Ascend dashboard with illustrated life areas, quests, performance graph, training rooms and heatmap](screenshot.png)
+
+*The screenshot uses sample history. A new profile starts at level 1 with no logged completions.*
 
 ## Get started
 
@@ -13,11 +15,21 @@ The public **Ascend.zip** and **docs/index.html** here are independent, unprotec
 To run a download, unzip it, find **Ascend.html** and open it in a modern desktop browser. Keep the file at the same path if you use the download. Each browser, device and address has its own data. If local files do not support storage in your browser, use the hosted version or serve the download from localhost. There is no account or automatic sync.
 
 1. Choose your display name in Settings.
-2. Open Habit Tracker. Change the sample quests using the pencil or add your own. Completing one or more quests each day grows your streak. Open Analytics to see how ranks work.
+2. Choose a life area on the homepage to filter your daily quests. Check a box to finish a quest or open its title to track progress in Focus mode.
 3. Start Japanese Training Facility at Zero. Each lesson includes an example, a practice task and a knowledge check. Flashcards use increasing review intervals. Listening requires a Japanese speech voice in your browser, which may use your device’s speech service.
 4. In Mind Lab, open a lesson, check a source or start a hypothesis. Drafts can be exported as Markdown for independent review and publication.
 5. Create a separate passphrase for Private Journal. Save entries before leaving the page or going idle.
 6. Open [Computer Training](https://ascend-hunter-hq.leafyferret128.chatgpt.site/#computer). Choose Start learning, or filter the path by track.
+
+## Habit tracker
+
+Open [Habit Tracker](https://ascend-hunter-hq.leafyferret128.chatgpt.site/#habits) for a seven-day overview. The homepage and tracker share the same plan, XP and countdown.
+
+- **Build your routine.** New profiles start with two quests each for Physicality & abilities, Mentality, Looks & hygiene and Relationships. Existing profiles keep their routines. Use **Quest library** for 40 ideas, or choose **Add quest** to set the days, time of day, goal, instructions and XP. Use the pencil to change the schedule.
+- **Track progress.** Tap the plus button to log one unit. Open a quest to enter an amount or start the timer. For minute goals, log full minutes before closing. The full reward is earned once when the quest is complete. Uncheck a quest to undo it.
+- **Beat the clock.** The plan resets at local midnight. An unfinished scheduled quest locks the next daily bonus. Match three rune sequences to unlock it. Guided mode keeps the sequence visible. Missed days never stack, rest days cause no penalty and earlier history never triggers a trial when you upgrade. You keep your XP and access to regular quests and lessons. To try it early, choose **Quest rules → Practice the rune trial**.
+- **Claim a bonus.** The optional 50 XP challenge rotates through 28 tasks. Any completed quest counts toward your daily streak. Bonuses count toward XP and activity, while the completion rate uses scheduled quests only.
+- **Review your data.** In [Analytics](https://ascend-hunter-hq.leafyferret128.chatgpt.site/#analytics), compare quest XP, completed quests and completion rates over 7, 30 or 90 days. Select a day from the graph or the 52-week heatmap to inspect its records. Check per-quest runs, attribute levels and ranks, or export a CSV for the selected area and period. Earlier plans are estimated from the routines and completions available in older backups. The tracker saves dated schedules going forward.
 
 ## Dark Triad
 
