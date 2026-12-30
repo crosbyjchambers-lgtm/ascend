@@ -2,7 +2,7 @@
 
 [Sign in to Ascend](https://ascend-hunter-hq.leafyferret128.chatgpt.site) · [Download the public offline demo](https://github.com/crosbyjchambers-lgtm/ascend/raw/refs/heads/main/Ascend.zip)
 
-![Ascend dashboard showing the five training sections, daily quests and attributes](screenshot.png)
+![Ascend dashboard showing the six training sections, daily quests and attributes](screenshot.png)
 
 ## Get started
 
@@ -18,6 +18,16 @@ To run a download, unzip it, find **Ascend.html** and open it in a modern deskto
 4. In Mind Lab, open a lesson, check a source or start a hypothesis. Drafts can be exported as Markdown for independent review and publication.
 5. Create a separate passphrase for Private Journal. Save entries before leaving the page or going idle.
 6. Open [Computer Training](https://ascend-hunter-hq.leafyferret128.chatgpt.site/#computer). Choose Start learning, or filter the path by track.
+
+## Dark Triad
+
+Open [Dark Triad](https://ascend-hunter-hq.leafyferret128.chatgpt.site/#triad) from the homepage or sidebar. The six units cover power, Machiavellianism, narcissism, psychopathy, charisma and leadership. The course treats personality traits as research concepts and makes no clinical assessments.
+
+**Lessons** asks you to predict what will happen before you read the explanation. Compare the short-term payoff with the potential costs, make a decision in a fictional scenario and try a skill in a new setting. Each of the 24 lessons includes research links and specific feedback. Save a lesson or filter for unfinished work.
+
+**Labs** lets you map influence, negotiate shared rehearsal time, check confidence against accuracy, assess competing evidence, rehearse a pitch and revisit a team's decisions a week later. The Charisma studio runs a timer and keeps your draft only while the studio is open. It does not use a microphone.
+
+**Flashcards** schedules 72 prompts by topic. Review missed cards today and come back for scheduled reviews. Each first lesson pass awards 25 XP and each first lab completion awards 40 XP. Progress and bookmarks stay in your browser and travel with Settings backups.
 
 ## Psychology Study
 

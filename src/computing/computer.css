@@ -1,12 +1,12 @@
 .layout .rooms {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(10px, 1vw, 16px);
 }
 .rooms .room {
   padding: clamp(13px, 1.1vw, 20px);
 }
 .rooms .room h2 {
-  font-size: clamp(17px, 1.35vw, 23px);
+  font-size: clamp(16px, 1.18vw, 22px);
 }
 .skin4 {
   --hue: #61ebd1;
@@ -292,45 +292,20 @@
     background-size: cover;
   }
 }
-@media (max-width: 1100px) {
+@media (max-width: 1210px) {
   .layout .rooms {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .layout .room.skin4 {
-    grid-column: 1/-1;
-    height: 110px;
-    justify-content: center;
-    padding: 20px 24px;
-    gap: 10px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-  }
-  .layout .room.skin4 .art {
-    width: 58%;
-    left: auto;
-    background-position: center 48%;
-  }
-  .layout .skin4:after {
-    background: linear-gradient(90deg, #0c191d 42%, transparent 90%);
-  }
-  .layout .skin4 .tile {
-    margin-right: 8px;
-  }
-  .layout .room.skin4 > .row {
-    width: auto;
+  .layout .rooms .room {
+    height: 155px;
   }
 }
 @media (max-width: 760px) {
   .layout .rooms {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .layout .room.skin4 {
-    height: 105px;
-    padding: 15px;
-  }
-  .layout .room.skin4 .art {
-    background-position: 56% center;
+  .layout .rooms .room {
+    height: 145px;
   }
   .trainingHero {
     background-size:
@@ -397,15 +372,6 @@
   }
 }
 @media (max-width: 490px) {
-  .layout .room.skin4 .tile {
-    display: none;
-  }
-  .layout .room.skin4 {
-    gap: 0;
-  }
-  .layout .room.skin4 h2 {
-    max-width: 145px;
-  }
   .computer .tabs button {
     gap: 4px;
   }

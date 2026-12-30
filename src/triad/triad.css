@@ -1,0 +1,636 @@
+:root {
+  --chess: url("./crown.webp");
+}
+.skin5 {
+  --hue: #ffd286;
+}
+.layout .room.skin5 .art {
+  background: var(--chess) 84% 50% / cover no-repeat;
+}
+.triad {
+  --gold: #f5c77e;
+  --goldline: #544030;
+  --goldbg: #261f1a;
+  gap: 22px;
+}
+.triad .link,
+.triad summary {
+  color: var(--gold);
+  cursor: pointer;
+}
+.triad .link:hover,
+.triad summary:hover {
+  color: #ffe6be;
+}
+.triad .bar i {
+  background: linear-gradient(90deg, #dc8c33, #ffdc9c);
+}
+.triad .bar {
+  height: 5px;
+}
+.dtHero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: clamp(280px, 22.4vw, 355px);
+  background: #100f12;
+  border: 1px solid #67472a;
+  border-radius: 18px;
+  padding: 34px clamp(30px, 3.1vw, 52px);
+  gap: 14px;
+}
+.dtHero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #08080dd9, #0a090d66 37%, transparent 58%),
+    var(--chess) 68% 45% / cover no-repeat;
+}
+.dtHero h1 {
+  font-size: clamp(46px, 4.3vw, 70px);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+.dtHero p {
+  max-width: min(415px, 48%);
+  font-size: clamp(15px, 1.14vw, 18px);
+  color: #ddd9d5;
+  line-height: 1.58;
+}
+.dtLabel {
+  font: 650 12px/1.5 var(--heading);
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.dtActions {
+  margin-top: 7px;
+}
+.triad .dtActions .btn {
+  min-height: 44px;
+  padding: 11px 18px;
+  border-color: #675139;
+  background: #181411df;
+  color: #ffe1b6;
+}
+.triad .btn.dtGold {
+  border-color: #ffcd81;
+  background: linear-gradient(110deg, #ffdc96, #eeb15f);
+  color: #25160b;
+  box-shadow: 0 3px 16px #da8d231f;
+  font-weight: 650;
+}
+.triad .btn.dtGold:hover:enabled {
+  background: #ffdda5;
+}
+.dtTabs {
+  gap: 5px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.dtTabs button {
+  font-weight: 550;
+  padding: 10px 15px;
+  gap: 8px;
+  color: #b7b5c6;
+  border-radius: 9px;
+}
+.dtTabs button:hover {
+  background: #1b1b2c;
+}
+.dtTabs button[aria-pressed="true"] {
+  background: #32271c;
+  color: var(--gold);
+}
+.dtTabs button span {
+  font-size: 11px;
+  color: #261c0e;
+  padding: 1px 6px;
+  background: var(--gold);
+  border-radius: 12px;
+}
+.dtTabs small {
+  color: #b6b3c2;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.dtSearch {
+  position: relative;
+  width: 216px;
+  margin-left: auto;
+}
+.dtSearch svg {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+}
+.dtSearch input {
+  font-size: 14px;
+  padding: 9px 10px 9px 36px;
+}
+.dtTools select {
+  font-size: 14px;
+  padding-block: 9px;
+}
+.dtGrid,
+.dtStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.dtGrid {
+  align-items: start;
+}
+.dtUnit.panel {
+  padding: 0;
+  overflow: hidden;
+}
+.dtUnit > button,
+.dtLab {
+  width: 100%;
+  text-align: left;
+  align-items: stretch;
+  gap: 12px;
+}
+.dtUnit > button,
+.dtLab.panel {
+  padding: clamp(16px, 1.54vw, 25px);
+}
+.dtUnit > button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.dtUnit > button:focus-visible {
+  outline-offset: -4px;
+  border-radius: 14px;
+}
+.dtUnit > button:hover:not(:disabled),
+.dtLab.panel:hover {
+  background: #1b1a23;
+}
+.dtUnit h3,
+.dtLab h3 {
+  font-size: clamp(19px, 1.52vw, 24px);
+  letter-spacing: -0.025em;
+}
+.dtUnit p,
+.dtLab p {
+  font-size: 14px;
+  color: #bdb9c8;
+  line-height: 1.58;
+}
+.dtUnit > button p {
+  min-height: 4.74em;
+}
+.dtUnit > button .bar {
+  margin-top: 5px;
+}
+.dtUnit svg,
+.dtLab svg,
+.dtSidebar svg {
+  color: var(--gold);
+}
+.dtUnit .dtLabel,
+.dtLab .dtLabel {
+  font-size: 11px;
+}
+.dtUnit .dtIcon,
+.dtLab .dtIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--goldbg);
+  border: 1px solid var(--goldline);
+}
+.dtIcon svg {
+  width: 21px;
+  height: 21px;
+}
+.dtUnit.dtExpanded {
+  border-color: var(--goldline);
+}
+.dtExpanded button > .row > svg {
+  transform: rotate(180deg);
+}
+.dtList {
+  border-top: 1px solid var(--line);
+  padding: 10px;
+}
+.dtList button,
+.dtSidebar button {
+  border-radius: 7px;
+  padding: 11px 8px;
+  line-height: 1.45;
+  text-align: left;
+  font-weight: 500;
+  width: 100%;
+}
+.dtList button span,
+.dtSidebar button span {
+  width: 28px;
+  flex: none;
+  color: var(--gold);
+}
+.dtList button:hover,
+.dtSidebar button:hover,
+.dtSidebar [aria-current] {
+  background: #ffffff09;
+}
+.dtSidebar [aria-current],
+.dtList button:last-child {
+  color: var(--gold);
+}
+.dtLab.panel {
+  height: 100%;
+  border: 1px solid var(--line);
+}
+.dtLab.panel:hover {
+  border-color: var(--goldline);
+}
+.dtLab .link {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.dtScope {
+  font-size: 14px;
+  color: #a9a6b9;
+  max-width: 860px;
+}
+.dtReading {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(245px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.triad .dtText {
+  margin-top: 0;
+}
+.dtSidebar {
+  gap: 5px;
+}
+.dtSidebar h3 {
+  margin: 6px 0 12px;
+  line-height: 1.35;
+}
+.triad .dtNote,
+.triad .dtTransfer {
+  background: linear-gradient(110deg, #251f1d, #1b1821);
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #453629;
+  line-height: 1.65;
+  color: #f1e7d8;
+  font-size: 15px;
+}
+.dtNote.stack {
+  gap: 11px;
+}
+.triad .dtNote strong,
+.triad .dtTransfer h3 {
+  color: var(--gold);
+}
+.triad .dtNote p,
+.triad .dtTransfer p,
+.triad .dtPerson p,
+.triad .dtSources p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.triad .dtTransfer p,
+.dtNote:not(.stack) p,
+.dtPerson p {
+  margin-top: 6px;
+}
+.dtPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.dtChoices {
+  display: grid;
+  gap: 10px;
+}
+.triad h3 {
+  line-height: 1.36;
+}
+.dtChoices button,
+.dtPerson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  line-height: 1.55;
+  font-size: 15px;
+  color: #e6e3f0;
+  border-radius: 11px;
+  padding: 14px;
+  border: 1px solid #363343;
+  background: #1b1b29;
+}
+.dtChoices button b {
+  background: #ffffff09;
+  border-radius: 7px;
+  padding: 4px 9px;
+  color: #cccad8;
+}
+.dtChoices button:disabled,
+.dtPerson:disabled {
+  opacity: 1;
+}
+.dtChoices button:hover:enabled,
+.dtPerson:hover:enabled {
+  border-color: #907047;
+}
+.dtChoices [aria-pressed="true"],
+.dtPerson[aria-pressed="true"] {
+  border-color: #d7a76f;
+  background: var(--goldbg);
+}
+.dtChoices .dtHit {
+  background: #15302a;
+  border-color: #458971;
+}
+.dtChoices .dtMiss {
+  background: #331d28;
+  border-color: #a96179;
+}
+.dtSources > div {
+  padding-top: 13px;
+}
+.dtSources .link {
+  display: inline-flex;
+}
+.triad .dtSources p {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.dtFoot {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.dtStats div {
+  text-align: center;
+  background: #1c1b28;
+  border-radius: 11px;
+  padding: 16px 6px;
+  color: #b2afc4;
+}
+.dtStats h2 {
+  color: var(--gold);
+}
+.dtCard {
+  text-align: center;
+  gap: 26px;
+}
+.dtCard .row:last-child {
+  justify-content: center;
+}
+.triad .dtCard h2 {
+  line-height: 1.5;
+}
+.dtPerson {
+  display: block;
+}
+.dtPerson strong {
+  color: var(--gold);
+}
+.dtGood {
+  color: #7be4be;
+}
+.dtCaution {
+  color: #ffb69d;
+}
+.dtSplit {
+  height: 12px;
+  display: flex;
+  background: #9981e5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.dtSplit i {
+  background: var(--gold);
+  transition: width 0.2s;
+}
+.triad input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold);
+  padding: 0;
+  cursor: pointer;
+}
+.triad .dtTick input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+  flex: none;
+}
+.triad .dtTick {
+  cursor: pointer;
+  line-height: 1.5;
+}
+.triad label.stack {
+  gap: 8px;
+  line-height: 1.5;
+}
+.triad .reading select {
+  width: 100%;
+  min-width: 0;
+}
+.triad input:focus,
+.triad textarea:focus,
+.triad select:focus {
+  border-color: var(--gold);
+}
+@media (min-width: 1550px) {
+  .dtHero:before {
+    background-size:
+      auto,
+      94% auto;
+    background-position:
+      center,
+      right 44%;
+  }
+}
+@media (max-width: 1180px) {
+  .dtGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dtHero:before {
+    background-position:
+      center,
+      64% center;
+  }
+  .dtHero p {
+    max-width: 50%;
+  }
+  .dtTabs small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1040px) {
+  .dtReading {
+    grid-template-columns: 1fr;
+  }
+  .dtHero {
+    padding: 26px;
+  }
+  .dtTabs button {
+    padding: 10px 11px;
+  }
+  .dtTabs {
+    gap: 4px;
+  }
+  .dtHero:before {
+    background-position:
+      center,
+      55% center;
+  }
+  .dtActions .btn {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .dtTabs small.right {
+    width: 100%;
+    margin-top: 8px;
+  }
+  .dtTools h2 {
+    width: 100%;
+  }
+  .dtSearch {
+    min-width: 120px;
+    width: auto;
+    flex: 1;
+  }
+  .dtHero:before {
+    background:
+      linear-gradient(90deg, #09090def, #0a090da1 39%, transparent 86%),
+      var(--chess) 62% center/cover;
+  }
+  .dtHero p {
+    max-width: 65%;
+  }
+  .dtHero h1 {
+    font-size: 40px;
+  }
+  .dtHero {
+    padding: 24px 20px;
+  }
+  .dtGrid {
+    gap: 12px;
+  }
+  .dtSearch input {
+    font-size: 16px;
+  }
+  .dtPair {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .triad {
+    gap: 16px;
+  }
+  .dtGrid {
+    grid-template-columns: 1fr;
+  }
+  .dtUnit > button p {
+    min-height: 0;
+  }
+  .dtHero {
+    padding: 125px 18px 20px;
+    gap: 10px;
+  }
+  .dtHero:before {
+    background:
+      linear-gradient(
+        0deg,
+        #100e10 0%,
+        #100e10 35%,
+        #100e10c9 52%,
+        transparent 77%
+      ),
+      var(--chess) 87% 0 / auto 61% no-repeat;
+  }
+  .dtHero p {
+    max-width: 100%;
+    font-size: 14px;
+  }
+  .dtHero h1 {
+    font-size: 36px;
+  }
+  .dtHero .dtLabel {
+    font-size: 10px;
+  }
+  .dtActions {
+    gap: 8px;
+  }
+  .triad .dtActions .btn {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .dtTabs button {
+    padding: 9px 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .dtTabs small {
+    text-align: center;
+  }
+  .dtTabs {
+    justify-content: space-between;
+  }
+  .dtStats {
+    gap: 6px;
+  }
+  .dtStats div {
+    font-size: 12px;
+  }
+  .triad .dtNote {
+    padding: 14px;
+  }
+  .dtCard {
+    gap: 18px;
+  }
+  .dtTools select {
+    font-size: 13px;
+  }
+  .dtTools {
+    gap: 9px;
+  }
+  .dtChoices button {
+    font-size: 14px;
+    gap: 9px;
+    padding: 11px;
+  }
+  .dtList button,
+  .dtSidebar button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 390px) {
+  .triad .dtActions .btn {
+    font-size: 12px;
+    gap: 5px;
+    padding-inline: 9px;
+  }
+  .triad .dtActions svg {
+    display: none;
+  }
+  .dtTabs svg {
+    display: none;
+  }
+  .dtTabs button {
+    padding: 9px 7px;
+  }
+  .dtHero {
+    padding-inline: 14px;
+  }
+  .dtSearch input {
+    padding-right: 0;
+  }
+}

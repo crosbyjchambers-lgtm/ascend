@@ -89,7 +89,9 @@ export function stats(data, today) {
     Object.keys(data.computing?.done || {}).length * 30 +
     Object.keys(data.psych?.passed || {}).length * 25 +
     Object.keys(data.psych?.cases || {}).length * 10 +
-    Object.keys(data.psych?.methods || {}).length * 25;
+    Object.keys(data.psych?.methods || {}).length * 25 +
+    Object.keys(data.triad?.passed || {}).length * 25 +
+    Object.keys(data.triad?.labs || {}).length * 40;
   const level = Math.floor(xp / 500) + 1;
   return {
     totals,

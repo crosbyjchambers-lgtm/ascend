@@ -4,6 +4,7 @@ import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/space-grotesk/index.css";
 import {
   ScanEye,
+  Crown,
   Cpu,
   LayoutDashboard,
   Swords,
@@ -45,6 +46,7 @@ import { Planner, Preferences, Focus, clock } from "./tools";
 import "./style.css";
 import { Study } from "./psych/Study";
 import { Computer } from "./computing/Computer";
+import { Triad } from "./triad/Triad";
 
 function Gate() {
   return (
@@ -75,6 +77,7 @@ const pages = [
   ["Settings", Settings],
   ["Computer Training", Cpu],
   ["Psychology Study", ScanEye],
+  ["Dark Triad", Crown],
 ];
 const routes = [
   "home",
@@ -89,6 +92,7 @@ const routes = [
   "settings",
   "computer",
   "psychology",
+  "triad",
 ];
 const route = () => Math.max(0, routes.indexOf(location.hash.slice(1)));
 function Logo() {
@@ -111,6 +115,7 @@ function Logo() {
     </div>
   );
 }
+const rooms = [1, 2, 3, 4, 10, 12];
 function Home() {
   const { data, st, go, today } = useApp();
   const done = data.logs[today]?.filter((x) => x.id !== "bonus").length || 0;
@@ -143,34 +148,38 @@ function Home() {
         </button>
       </section>
       <div className="rooms">
-        {[...pages.slice(1, 5), pages[10]].map(([name, I], i) => (
-          <button
-            key={name}
-            className={"room skin" + i}
-            onClick={() => go(i === 4 ? 10 : i + 1)}
-          >
-            <div className="art" />
-            <div className="row">
-              <span className="tile">
-                <I />
-              </span>
-            </div>
-            <div>
-              <h2>{name}</h2>
-              <span>
-                {
-                  [
-                    "Daily quests & stats",
-                    "Japanese training facility",
-                    "Neuroscience & psychology",
-                    "Personal reflections",
-                    "Code, hardware & quantum",
-                  ][i]
-                }
-              </span>
-            </div>
-          </button>
-        ))}
+        {rooms.map((n, i) => {
+          const [name, I] = pages[n];
+          return (
+            <button
+              key={name}
+              className={"room skin" + i}
+              onClick={() => go(n)}
+            >
+              <div className="art" />
+              <div className="row">
+                <span className="tile">
+                  <I />
+                </span>
+              </div>
+              <div>
+                <h2>{name}</h2>
+                <span>
+                  {
+                    [
+                      "Daily quests & stats",
+                      "Japanese training facility",
+                      "Neuroscience & psychology",
+                      "Personal reflections",
+                      "Code, hardware & quantum",
+                      "Power & charisma",
+                    ][i]
+                  }
+                </span>
+              </div>
+            </button>
+          );
+        })}
       </div>
       <div className="split">
         <Quests home />
@@ -280,6 +289,9 @@ function App() {
   const left =
     data.habits.length -
     (data.logs[today]?.filter((q) => q.id !== "bonus").length || 0);
+  const triadDue = Object.values(data.triad?.cards || {}).filter(
+    (c) => c.due <= today,
+  ).length;
   const psychDue = Object.values(data.psych?.reviews || {}).filter(
     (c) => c.due <= today,
   ).length;
@@ -332,7 +344,7 @@ function App() {
             {nav(0)}
             {nav(5)}
             <label>Training</label>
-            {[1, 2, 3, 4, 10].map(nav)}
+            {rooms.map(nav)}
             <label>Tools</label>
             {[6, 7, 8].map(nav)}
           </nav>
@@ -420,7 +432,8 @@ function App() {
                   {(left > 0 ||
                     due > 0 ||
                     computingDue > 0 ||
-                    psychDue > 0) && <i />}
+                    psychDue > 0 ||
+                    triadDue > 0) && <i />}
                 </button>
               </div>
             </div>
@@ -441,6 +454,7 @@ function App() {
                 <Preferences />,
                 <Computer />,
                 <Study />,
+                <Triad />,
               ][page]
             }
           </div>
@@ -464,7 +478,10 @@ function App() {
                   ].filter(([name]) =>
                     (name === "Psychology Study"
                       ? name + " dark psychology manipulation"
-                      : name
+                      : name === "Dark Triad"
+                        ? name +
+                          " power charisma Machiavellianism narcissism psychopathy leadership"
+                        : name
                     )
                       .toLowerCase()
                       .includes(search.toLowerCase()),
@@ -502,6 +519,12 @@ function App() {
                     : "No reviews due. Learn a new card."}
                   <ChevronRight className="right" />
                 </button>
+                {triadDue > 0 && (
+                  <button className="row result" onClick={() => go(12)}>
+                    <Crown />
+                    {triadDue} Dark Triad cards due
+                  </button>
+                )}
                 {psychDue > 0 && (
                   <button className="row result" onClick={() => go(11)}>
                     <ScanEye />
